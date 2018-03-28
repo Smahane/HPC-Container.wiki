@@ -29,7 +29,7 @@ For more information, visit: https://github.com/gc3-uzh-ch/elasticluster
          $ gcloud init
 
 5. Configure Elasticluster
-Edit the ~/.elasticluster.config file as appropriate.  Here is an example of a working config file:
+Edit the ~/.elasticluster/config file as appropriate.  Here is an example of a working config file:
 [elasticluster.config](https://github.intel.com/sdouyeb/Intel-on-the-Cloud/blob/master/elasticluster.config)
 
  Here are some more examples: http://gc3-uzh-ch.github.io/elasticluster/
