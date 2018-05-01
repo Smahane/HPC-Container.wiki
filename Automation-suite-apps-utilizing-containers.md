@@ -23,7 +23,7 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 
 ## Instruction of creating a Singularity container on ORTCE lab:
 
-1. Create a definition file. See the example of Singularity.lammps 
+1. Create a definition file. See the example of [Singularity.lammps](https://github.com/Smahane/HPC-Container/blob/master/Singularity.lammps)
 2. Create an empty singularity image:
 
         $ singularity image.create --size 4056 lammps.18-0-2.simg
@@ -36,6 +36,9 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 
         $  sudo singularity build --writable --section setup lammps.18-0-2.simg Singularity.lammps
 
+## More examples:
+ [Gromacs] (https://github.com/intel/Intel-HPC-Container/tree/master/containers/gromacs)
+ [NAMD](https://github.com/intel/Intel-HPC-Container/tree/master/containers/namd)
 ## Tips:
  * You must be root on the host you are building your container on
  * Singularity must be installed on the OS not in a shared drive in order for it to work
