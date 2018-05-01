@@ -37,8 +37,9 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
         $  sudo singularity build --writable --section setup lammps.18-0-2.simg Singularity.lammps
 
 ## More examples:
- [Gromacs] (https://github.com/intel/Intel-HPC-Container/tree/master/containers/gromacs)
- [NAMD](https://github.com/intel/Intel-HPC-Container/tree/master/containers/namd)
+ * [Gromacs](https://github.com/intel/Intel-HPC-Container/tree/master/containers/gromacs)
+
+ *  [NAMD](https://github.com/intel/Intel-HPC-Container/tree/master/containers/namd)
 ## Tips:
  * You must be root on the host you are building your container on
  * Singularity must be installed on the OS not in a shared drive in order for it to work
