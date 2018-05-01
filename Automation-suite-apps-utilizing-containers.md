@@ -1,10 +1,44 @@
 ## Goals: 
 Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE and other compute environments through HPC containers. This reduces the overhead of AEs to manually run benchmarks every time there is a new request.
 
-## 
+## Desired result:
+- Create a container that includes the binary(s) for running single and cluster nodes
+- Create a container that runs for best performance on SKL and KNL (ideally auto detect the architecture)
+- Create it with a definition file that is easy to modify/maintain 
+
+## General rules:
+- Avoid any hard-codded values as much as you can. For example:
+
+      $ source  source /opt/intel/bin/compilervars.sh intel64
+        Instead of
+      $ source /opt/intel/compilers_and_libraries_2018.2.199/linux/bin/compilervars.sh intel64
+- Create an "easy to read" definition file. Remember, it will be used by others!
+- Avoid complicated scripts and hard to understand flow to facilitate maintenance
+- Test your image and make sure everything works as expected
+
+
 ## Optional Readings:
 - [Singularity](http://singularity.lbl.gov/)
 - [Docker vs Singularity vs Shifter in an HPC environment](http://geekyap.blogspot.com/2016/11/docker-vs-singularity-vs-shifter-in-hpc.html)
 
 ## Instruction of creating a Singularity container on ORTCE lab:
+
+1. Create a definition file. See the example of Singularity.lammps 
+2. Create an empty singularity image:
+
+        $ singularity image.create --size 4056 lammps.18-0-2.simg
+
+3. Build the image as a sudo:
+    
+        $ sudo singularity build --writable lammps.18-0-2.simg Singularity.lammps
+
+4. You can change and build a section at the time. Example of building %setup section only:
+
+        $  sudo singularity build --writable --section setup lammps.18-0-2.simg Singularity.lammps
+
+## Tips:
+ * You must be root on the host you are building your container on
+ * Singularity must be installed on the OS not in a shared drive in order for it to work
+ * When building the container, you are a "sudo". This means, your container won't have access to your /nfs/../<username> location
+ * If you make changes to the definition file, you must build the container or the section modify in order to apply the changes to the container. 
 
