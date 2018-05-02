@@ -9,7 +9,8 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 ## General rules:
 - Avoid any hard-codded values as much as you can. For example:
 
-      $ source  source /opt/intel/bin/compilervars.sh intel64
+        use: 
+      $ source /opt/intel/bin/compilervars.sh intel64
         Instead of
       $ source /opt/intel/compilers_and_libraries_2018.2.199/linux/bin/compilervars.sh intel64
 - Create an "easy to read" definition file. Remember, it will be used by others!
@@ -18,13 +19,18 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 
 
 ## Optional Readings:
+- [What are containers and why do you need them?](https://www.cio.com/article/2924995/software/what-are-containers-and-why-do-you-need-them.html)
 - [Singularity](http://singularity.lbl.gov/)
 - [Docker vs Singularity vs Shifter in an HPC environment](http://geekyap.blogspot.com/2016/11/docker-vs-singularity-vs-shifter-in-hpc.html)
 
-## Instruction of creating a Singularity container on ORTCE lab:
+# Instructions to create a Singularity container on ORTCE lab:
 
-1. Create a definition file. See the example of [Singularity.lammps](https://github.com/Smahane/HPC-Container/blob/master/Singularity.lammps)
+## Build the container
+1. Create a definition file. See a working example of [Singularity.lammps](https://github.com/Smahane/HPC-Container/blob/master/Singularity.lammps)
 2. Create an empty singularity image:
+
+
+> PS: Please follow this naming convention of the container: <appname>.<compilerVersion>.simg 
 
         $ singularity image.create --size 4056 lammps.18-0-2.simg
 
@@ -35,6 +41,8 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 4. You can change and build a section at the time. Example of building %setup section only:
 
         $  sudo singularity build --writable --section setup lammps.18-0-2.simg Singularity.lammps
+
+## Run the container (to test it)
 
 ## More examples:
  * [Gromacs](https://github.com/intel/Intel-HPC-Container/tree/master/containers/gromacs)
