@@ -27,6 +27,14 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 
 # Instructions to create a Singularity container on ORTCE lab:
 
+## Build host system requirement:
+
+To build a container, you need a host with the following:
+
+- Sudo permission
+- Singularity installed in the OS
+
+
 ## Build the container
 1. Create a [definition file](http://singularity.lbl.gov/docs-recipes). See a working example of [Singularity.lammps](https://github.com/Smahane/HPC-Container/blob/master/Singularity.lammps)
 2. Create an empty singularity image:
