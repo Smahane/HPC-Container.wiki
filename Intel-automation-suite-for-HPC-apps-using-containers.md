@@ -2,7 +2,7 @@
 Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE and other compute environments through HPC containers. This reduces the overhead of AEs to manually run benchmarks every time there is a new request.
 
 ## Desired result:
-- Create a container that includes the binary(s) for running single and cluster nodes
+- Create a container that includes the binary(s), run and parse scripts for running single and cluster nodes
 - Create a container that runs for best performance on SKL and KNL (ideally auto detect the architecture)
 - Create it with a definition file that is easy to modify/maintain 
 
