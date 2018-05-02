@@ -26,11 +26,11 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 # Instructions to create a Singularity container on ORTCE lab:
 
 ## Build the container
-1. Create a definition file. See a working example of [Singularity.lammps](https://github.com/Smahane/HPC-Container/blob/master/Singularity.lammps)
+1. Create a [definition file](http://singularity.lbl.gov/docs-recipes). See a working example of [Singularity.lammps](https://github.com/Smahane/HPC-Container/blob/master/Singularity.lammps)
 2. Create an empty singularity image:
 
 
-> PS: Please follow this naming convention of the container: <appname>.<compilerVersion>.simg 
+> PS: Please follow this naming convention of the container: $appname.$compilerVersion.simg 
 
         $ singularity image.create --size 4056 lammps.18-0-2.simg
 
@@ -42,7 +42,16 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 
         $  sudo singularity build --writable --section setup lammps.18-0-2.simg Singularity.lammps
 
-## Run the container (to test it)
+## Run the container (Test it)
+
+ * In Detached mode:
+       
+          $ ./lammps.18-0-2.simg $NUMCORES
+
+ * With the [exec](http://singularity.lbl.gov/docs-exec) command:
+
+          $ source /opt/intel/psxe_runtime/linux/bin/compilervars.sh intel64
+          $ mpirun -np 40 singularity exec lammps.18-0-2.simg /lammps/lmp_intel_cpu_intelmpi -in /lammps/in.intel.airebo -log none -pk intel 0 omp 2 -sf intel -v m 0.2 -screen /tmp/in.intel.lj.log
 
 ## More examples:
  * [Gromacs](https://github.com/intel/Intel-HPC-Container/tree/master/containers/gromacs)
@@ -52,5 +61,5 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
  * You must be root on the host you are building your container on
  * Singularity must be installed on the OS not in a shared drive in order for it to work
  * When building the container, you are a "sudo". This means, your container won't have access to your /nfs/../<username> location
- * If you make changes to the definition file, you must build the container or the section modify in order to apply the changes to the container. 
+ * If you make changes to the definition file, you must build the container or the section modified in order to apply the changes to the container. 
 
