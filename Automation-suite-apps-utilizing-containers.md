@@ -63,3 +63,9 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
  * When building the container, you are a "sudo". This means, your container won't have access to your /nfs/../<username> location
  * If you make changes to the definition file, you must build the container or the section modified in order to apply the changes to the container. 
 
+## Access to this project:
+
+If you would like to see all the containers in the automation suite:
+
+* Create an account in the https://github.intel.com/
+* Search for "Intel-HPC-Container" project 
