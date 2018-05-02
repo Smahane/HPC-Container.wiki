@@ -73,7 +73,7 @@ They are multiple ways to run your container. For example:
           $ mpirun -np 40 singularity exec lammps.18-0-2.simg /lammps/lmp_intel_cpu_intelmpi -in /lammps/in.intel.airebo -log none -pk intel 0 omp 2 -sf intel -v m 0.2 -screen /tmp/in.intel.lj.log
 
 ## More examples:
- * [Lammps](https://github.com/intel/Intel-HPC-Container/tree/master/containers/lammps_
+ * [Lammps](https://github.com/intel/Intel-HPC-Container/tree/master/containers/lammps)
  * [Gromacs](https://github.com/intel/Intel-HPC-Container/tree/master/containers/gromacs)
  * [NAMD](https://github.com/intel/Intel-HPC-Container/tree/master/containers/namd)
 
