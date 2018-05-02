@@ -7,6 +7,8 @@ Create an automated solution to evaluate benchmarking efforts on Endeavor, ORTCE
 - Create it with a definition file that is easy to modify/maintain 
 
 ## General rules:
+
+- The container must build, run, and parse the resutls
 - Avoid any hard-codded values as much as you can. For example:
 
         use: 
